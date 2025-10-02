@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz de Átomos y Partículas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8;
+        }
+        .level-btn.active {
+            background-color: #2563eb;
+            color: white;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        }
+        .question-card {
+            background-color: white;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            transition: border-color 0.3s ease;
+            border: 2px solid transparent;
+        }
+        .correct {
+            border-color: #22c55e; /* green-500 */
+        }
+        .incorrect {
+            border-color: #ef4444; /* red-500 */
+        }
+        .feedback {
+            font-size: 0.875rem;
+            font-weight: 500;
+            margin-top: 0.5rem;
+        }
+        .feedback-correct {
+            color: #22c55e;
+        }
+        .feedback-incorrect {
+            color: #ef4444;
+        }
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <div class="container mx-auto px-4 py-8 md:py-12">
+        <header class="text-center mb-10">
+            <h1 class="text-4xl md:text-5xl font-bold text-gray-900">Quiz: Átomos y Partículas</h1>
+            <p class="text-lg text-gray-600 mt-2">Pon a prueba tus conocimientos de química.</p>
+        </header>
+
+        <!-- Selector de Nivel -->
+        <div id="level-selector" class="flex justify-center space-x-2 md:space-x-4 mb-10 bg-gray-200 p-2 rounded-xl max-w-md mx-auto">
+            <button class="level-btn w-full py-2 px-4 rounded-lg font-semibold transition-all duration-300 ease-in-out active" data-level="facil">Fácil</button>
+            <button class="level-btn w-full py-2 px-4 rounded-lg font-semibold transition-all duration-300 ease-in-out" data-level="medio">Medio</button>
+            <button class="level-btn w-full py-2 px-4 rounded-lg font-semibold transition-all duration-300 ease-in-out" data-level="dificil">Difícil</button>
+        </div>
+
+        <!-- Área del Quiz -->
+        <main id="quiz-area" class="max-w-3xl mx-auto">
+            
+            <!-- Nivel Fácil -->
+            <div id="facil" class="level-content">
+                <div class="bg-blue-50 border-l-4 border-blue-500 text-blue-800 p-4 rounded-md mb-8">
+                    <h3 class="font-bold text-lg mb-2">Repaso Rápido de Teoría</h3>
+                    <ul class="list-disc list-inside space-y-1 text-sm">
+                        <li><strong>Número Atómico (Z):</strong> Es el número de <strong>protones</strong>. ¡Es como el DNI del átomo!</li>
+                        <li><strong>Número Másico (A):</strong> Es la suma de <strong>protones + neutrones</strong>.</li>
+                        <li>En un <strong>átomo neutro</strong>, el número de protones es igual al número de electrones.</li>
+                        <li>Para calcular los <strong>neutrones</strong>, resta: $A - Z$.</li>
+                    </ul>
+                </div>
+                
+                <!-- Preguntas 1-20 Nivel Fácil -->
+                <div class="question-card" data-correct="protones"><p class="font-semibold text-lg mb-4">1. El número atómico (Z) representa la cantidad de...</p><div class="space-y-2"><label class="flex items-center p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer"><input type="radio" name="q1" value="protones" class="mr-3"> Protones</label><label class="flex items-center p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer"><input type="radio" name="q1" value="neutrones" class="mr-3"> Neutrones</label><label class="flex items-center p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer"><input type="radio" name="q1" value="electrones" class="mr-3"> Electrones</label></div></div>
+                <div class="question-card" data-correct="protones_neutrones"><p class="font-semibold text-lg mb-4">2. El número másico (A) se calcula sumando...</p><div class="space-y-2"><label class="flex items-center p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer"><input type="radio" name="q2" value="protones_electrones" class="mr-3"> Protones y electrones</label><label class="flex items-center p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer"><input type="radio" name="q2" value="protones_neutrones" class="mr-3"> Protones y neutrones</label><label class="flex items-center p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer"><input type="radio" name="q2" value="electrones_neutrones" class="mr-3"> Electrones y neutrones</label></div></div>
+                <div class="question-card" data-correct="protones"><p class="font-semibold text-lg mb-4">3. En un átomo con carga neutra, el número de electrones es igual al número de...</p><div class="space-y-2"><label class="flex items-center p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer"><input type="radio" name="q3" value="protones" class="mr-3"> Protones</label><label class="flex items-center p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer"><input type="radio" name="q3" value="neutrones" class="mr-3"> Neutrones</label><label class="flex items-center p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer"><input type="radio" name="q3" value="numero_masico" class="mr-3"> Número másico</label></div></div>
+                <div class="question-card" data-correct="A-Z"><p class="font-semibold text-lg mb-4">4. ¿Cómo se calcula el número de neutrones?</p><div class="space-y-2"><label class="flex items-center p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer"><input type="radio" name="q4" value="A+Z" class="mr-3"> A + Z</label><label class="flex items-center p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer"><input type="radio" name="q4" value="A-Z" class="mr-3"> A - Z</label><label class="flex items-center p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer"><input type="radio" name="q4" value="Z-A" class="mr-3"> Z - A</label></div></div>
+                <div class="question-card" data-correct="proton"><p class="font-semibold text-lg mb-4">5. ¿Qué partícula subatómica tiene carga positiva?</p><div class="space-y-2"><label class="flex items-center p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer"><input type="radio" name="q5" value="proton" class="mr-3"> Protón</label><label class="flex items-center p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer"><input type="radio" name="q5" value="neutron" class="mr-3"> Neutrón</label><label class="flex items-center p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer"><input type="radio" name="q5" value="electron" class="mr-3"> Electrón</label></div></div>
+                <div class="question-card" data-correct="neutron"><p class="font-semibold text-lg mb-4">6. ¿Qué partícula subatómica no tiene carga eléctrica?</p><div class="space-y-2"><label class="flex items-center p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer"><input type="radio" name="q6" value="proton" class="mr-3"> Protón</label><label class="flex items-center p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer"><input type="radio" name="q6" value="neutron" class="mr-3"> Neutrón</label><label class="flex items-center p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer"><input type="radio" name="q6" value="electron" class="mr-3"> Electrón</label></div></div>
+                <div class="question-card" data-correct="electron"><p class="font-semibold text-lg mb-4">7. ¿Qué partícula subatómica tiene carga negativa?</p><div class="space-y-2"><label class="flex items-center p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer"><input type="radio" name="q7" value="proton" class="mr-3"> Protón</label><label class="flex items-center p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer"><input type="radio" name="q7" value="neutron" class="mr-3"> Neutrón</label><label class="flex items-center p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer"><input type="radio" name="q7" value="electron" class="mr-3"> Electrón</label></div></div>
+                <div class="question-card" data-correct="6"><p class="font-semibold text-lg mb-4">8. Un átomo de Carbono (Z=6, A=12) tiene...</p><div class="space-y-2"><label class="flex items-center p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer"><input type="radio" name="q8" value="12" class="mr-3"> 12 protones</label><label class="flex items-center p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer"><input type="radio" name="q8" value="6" class="mr-3"> 6 protones</label><label class="flex items-center p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer"><input type="radio" name="q8" value="18" class="mr-3"> 18 protones</label></div></div>
+                <div class="question-card" data-correct="6"><p class="font-semibold text-lg mb-4">9. Un átomo neutro de Carbono (Z=6, A=12) tiene...</p><div class="space-y-2"><label class="flex items-center p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer"><input type="radio" name="q9" value="12" class="mr-3"> 12 electrones</label><label class="flex items-center p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer"><input type="radio" name="q9" value="0" class="mr-3"> 0 electrones</label><label class="flex items-center p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer"><input type="radio" name="q9" value="6" class="mr-3"> 6 electrones</label></div></div>
+                <div class="question-card" data-correct="6"><p class="font-semibold text-lg mb-4">10. Un átomo de Carbono (Z=6, A=12) tiene...</p><div class="space-y-2"><label class="flex items-center p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer"><input type="radio" name="q10" value="12" class="mr-3"> 12 neutrones</label><label class="flex items-center p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer"><input type="radio" name="q10" value="6" class="mr-3"> 6 neutrones</label><label class="flex items-center p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer"><input type="radio" name="q10" value="18" class="mr-3"> 18 neutrones</label></div></div>
+                <div class="question-card" data-correct="protones_neutrones"><p class="font-semibold text-lg mb-4">11. El núcleo de un átomo contiene...</p><div class="space-y-2"><label class="flex items-center p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer"><input type="radio" name="q11" value="protones_neutrones" class="mr-3"> Protones y neutrones</label><label class="flex items-center p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer"><input type="radio" name="q11" value="solo_protones" class="mr-3"> Solo protones</label><label class="flex items-center p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer"><input type="radio" name="q11" value="electrones" class="mr-3"> Electrones</label></div></div>
+                <div class="question-card" data-correct="cation"><p class="font-semibold text-lg mb-4">12. Si un átomo pierde un electrón, se convierte en un...</p><div class="space-y-2"><label class="flex items-center p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer"><input type="radio" name="q12" value="anion" class="mr-3"> Anión (ion negativo)</label><label class="flex items-center p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer"><input type="radio" name="q12" value="cation" class="mr-3"> Catión (ion positivo)</label><label class="flex items-center p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer"><input type="radio" name="q12" value="otro_elemento" class="mr-3"> Elemento diferente</label></div></div>
+                <div class="question-card" data-correct="anion"><p class="font-semibold text-lg mb-4">13. Si un átomo gana un electrón, se convierte en un...</p><div class="space-y-2"><label class="flex items-center p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer"><input type="radio" name="q13" value="anion" class="mr-3"> Anión (ion negativo)</label><label class="flex items-center p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer"><input type="radio" name="q13" value="cation" class="mr-3"> Catión (ion positivo)</label><label class="flex items-center p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer"><input type="radio" name="q13" value="atomo_neutro" class="mr-3"> Átomo neutro</label></div></div>
+                <div class="question-card" data-correct="protones"><p class="font-semibold text-lg mb-4">14. La identidad de un elemento químico está determinada por su número de...</p><div class="space-y-2"><label class="flex items-center p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer"><input type="radio" name="q14" value="electrones" class="mr-3"> Electrones</label><label class="flex items-center p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer"><input type="radio" name="q14" value="neutrones" class="mr-3"> Neutrones</label><label class="flex items-center p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer"><input type="radio" name="q14" value="protones" class="mr-3"> Protones</label></div></div>
+                <div class="question-card" data-correct="8"><p class="font-semibold text-lg mb-4">15. Un átomo de Oxígeno (Z=8, A=16) tiene...</p><div class="space-y-2"><label class="flex items-center p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer"><input type="radio" name="q15" value="16" class="mr-3"> 16 protones</label><label class="flex items-center p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer"><input type="radio" name="q15" value="8" class="mr-3"> 8 protones</label><label class="flex items-center p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer"><input type="radio" name="q15" value="24" class="mr-3"> 24 protones</label></div></div>
+                <div class="question-card" data-correct="2"><p class="font-semibold text-lg mb-4">16. Un átomo de Helio (Z=2, A=4) tiene...</p><div class="space-y-2"><label class="flex items-center p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer"><input type="radio" name="q16" value="4" class="mr-3"> 4 neutrones</label><label class="flex items-center p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer"><input type="radio" name="q16" value="6" class="mr-3"> 6 neutrones</label><label class="flex items-center p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer"><input type="radio" name="q16" value="2" class="mr-3"> 2 neutrones</label></div></div>
+                <div class="question-card" data-correct="3"><p class="font-semibold text-lg mb-4">17. Un átomo neutro de Litio (Z=3, A=7) tiene...</p><div class="space-y-2"><label class="flex items-center p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer"><input type="radio" name="q17" value="3" class="mr-3"> 3 electrones</label><label class="flex items-center p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer"><input type="radio" name="q17" value="7" class="mr-3"> 7 electrones</label><label class="flex items-center p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer"><input type="radio" name="q17" value="4" class="mr-3"> 4 electrones</label></div></div>
+                <div class="question-card" data-correct="numero_masico"><p class="font-semibold text-lg mb-4">18. La suma de protones y neutrones en el núcleo se llama...</p><div class="space-y-2"><label class="flex items-center p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer"><input type="radio" name="q18" value="numero_atomico" class="mr-3"> Número atómico</label><label class="flex items-center p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer"><input type="radio" name="q18" value="numero_masico" class="mr-3"> Número másico</label><label class="flex items-center p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer"><input type="radio" name="q18" value="carga_ionica" class="mr-3"> Carga iónica</label></div></div>
+                <div class="question-card" data-correct="electron"><p class="font-semibold text-lg mb-4">19. ¿Cuál de las tres partículas subatómicas fundamentales tiene menor masa?</p><div class="space-y-2"><label class="flex items-center p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer"><input type="radio" name="q19" value="proton" class="mr-3"> Protón</label><label class="flex items-center p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer"><input type="radio" name="q19" value="neutron" class="mr-3"> Neutrón</label><label class="flex items-center p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer"><input type="radio" name="q19" value="electron" class="mr-3"> Electrón</label></div></div>
+                <div class="question-card" data-correct="isotopos"><p class="font-semibold text-lg mb-4">20. Los átomos con el mismo número de protones pero diferente número de neutrones se llaman...</p><div class="space-y-2"><label class="flex items-center p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer"><input type="radio" name="q20" value="iones" class="mr-3"> Iones</label><label class="flex items-center p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer"><input type="radio" name="q20" value="isotopos" class="mr-3"> Isótopos</label><label class="flex items-center p-3 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer"><input type="radio" name="q20" value="moleculas" class="mr-3"> Moléculas</label></div></div>
+            </div>
+
+            <!-- Nivel Medio -->
+            <div id="medio" class="level-content hidden">
+                <!-- Preguntas 1-20 Nivel Medio -->
+                <div class="question-card" data-correct="17,18,17"><p class="font-semibold text-lg mb-4">1. Un átomo de Cloro (Cl) neutro tiene Z=17 y A=35. ¿Cuántos protones, neutrones y electrones tiene?</p><div class="grid sm:grid-cols-3 gap-4"><input type="number" placeholder="Protones" class="w-full p-2 border border-gray-300 rounded-md"><input type="number" placeholder="Neutrones" class="w-full p-2 border border-gray-300 rounded-md"><input type="number" placeholder="Electrones" class="w-full p-2 border border-gray-300 rounded-md"></div><div class="feedback hidden"></div></div>
+                <div class="question-card" data-correct="20,40,Calcio"><p class="font-semibold text-lg mb-4">2. Un átomo neutro tiene 20 protones, 20 neutrones y 20 electrones. ¿Cuál es su Z, A y su nombre?</p><div class="grid sm:grid-cols-3 gap-4"><input type="number" placeholder="Z" class="w-full p-2 border border-gray-300 rounded-md"><input type="number" placeholder="A" class="w-full p-2 border border-gray-300 rounded-md"><input type="text" placeholder="Nombre" class="w-full p-2 border border-gray-300 rounded-md"></div><div class="feedback hidden"></div></div>
+                <div class="question-card" data-correct="11,12,10"><p class="font-semibold text-lg mb-4">3. El ion Sodio (<sup>23</sup><sub>11</sub>Na<sup>+</sup>) tiene una carga de +1. Calcula sus protones, neutrones y electrones.</p><div class="grid sm:grid-cols-3 gap-4"><input type="number" placeholder="Protones" class="w-full p-2 border border-gray-300 rounded-md"><input type="number" placeholder="Neutrones" class="w-full p-2 border border-gray-300 rounded-md"><input type="number" placeholder="Electrones" class="w-full p-2 border border-gray-300 rounded-md"></div><div class="feedback hidden"></div></div>
+                <div class="question-card" data-correct="79,118,79"><p class="font-semibold text-lg mb-4">4. Un átomo de Oro (Au) neutro tiene Z=79 y A=197. Calcula sus protones, neutrones y electrones.</p><div class="grid sm:grid-cols-3 gap-4"><input type="number" placeholder="Protones" class="w-full p-2 border border-gray-300 rounded-md"><input type="number" placeholder="Neutrones" class="w-full p-2 border border-gray-300 rounded-md"><input type="number" placeholder="Electrones" class="w-full p-2 border border-gray-300 rounded-md"></div><div class="feedback hidden"></div></div>
+                <div class="question-card" data-correct="35,80,Bromo"><p class="font-semibold text-lg mb-4">5. Un átomo neutro tiene 35 protones y 45 neutrones. ¿Cuál es su Z, A y qué elemento es?</p><div class="grid sm:grid-cols-3 gap-4"><input type="number" placeholder="Z" class="w-full p-2 border border-gray-300 rounded-md"><input type="number" placeholder="A" class="w-full p-2 border border-gray-300 rounded-md"><input type="text" placeholder="Nombre" class="w-full p-2 border border-gray-300 rounded-md"></div><div class="feedback hidden"></div></div>
+                <div class="question-card" data-correct="9,10,10"><p class="font-semibold text-lg mb-4">6. El ion Fluoruro (<sup>19</sup><sub>9</sub>F<sup>-</sup>) tiene carga -1. Calcula sus protones, neutrones y electrones.</p><div class="grid sm:grid-cols-3 gap-4"><input type="number" placeholder="Protones" class="w-full p-2 border border-gray-300 rounded-md"><input type="number" placeholder="Neutrones" class="w-full p-2 border border-gray-300 rounded-md"><input type="number" placeholder="Electrones" class="w-full p-2 border border-gray-300 rounded-md"></div><div class="feedback hidden"></div></div>
+                <div class="question-card" data-correct="20,20,18"><p class="font-semibold text-lg mb-4">7. El ion Calcio (<sup>40</sup><sub>20</sub>Ca<sup>2+</sup>) tiene carga +2. Calcula sus protones, neutrones y electrones.</p><div class="grid sm:grid-cols-3 gap-4"><input type="number" placeholder="Protones" class="w-full p-2 border border-gray-300 rounded-md"><input type="number" placeholder="Neutrones" class="w-full p-2 border border-gray-300 rounded-md"><input type="number" placeholder="Electrones" class="w-full p-2 border border-gray-300 rounded-md"></div><div class="feedback hidden"></div></div>
+                <div class="question-card" data-correct="40"><p class="font-semibold text-lg mb-4">8. Un átomo de Argón (Ar) tiene 18 protones y 22 neutrones. ¿Cuál es su número másico (A)?</p><div class="grid sm:grid-cols-1 gap-4"><input type="number" placeholder="Número Másico (A)" class="w-full p-2 border border-gray-300 rounded-md"></div><div class="feedback hidden"></div></div>
+                <div class="question-card" data-correct="30"><p class="font-semibold text-lg mb-4">9. ¿Cuántos neutrones tiene el isótopo Hierro-56 (<sup>56</sup><sub>26</sub>Fe)?</p><div class="grid sm:grid-cols-1 gap-4"><input type="number" placeholder="Neutrones" class="w-full p-2 border border-gray-300 rounded-md"></div><div class="feedback hidden"></div></div>
+                <div class="question-card" data-correct="16"><p class="font-semibold text-lg mb-4">10. Un átomo tiene A=32 y 16 neutrones. Si es neutro, ¿cuántos electrones tiene?</p><div class="grid sm:grid-cols-1 gap-4"><input type="number" placeholder="Electrones" class="w-full p-2 border border-gray-300 rounded-md"></div><div class="feedback hidden"></div></div>
+                <div class="question-card" data-correct="10"><p class="font-semibold text-lg mb-4">11. El ion Óxido (<sup>16</sup><sub>8</sub>O<sup>2-</sup>) tiene Z=8 y A=16. ¿Cuántos electrones tiene?</p><div class="grid sm:grid-cols-1 gap-4"><input type="number" placeholder="Electrones" class="w-full p-2 border border-gray-300 rounded-md"></div><div class="feedback hidden"></div></div>
+                <div class="question-card" data-correct="18"><p class="font-semibold text-lg mb-4">12. El ion Potasio (<sup>39</sup><sub>19</sub>K<sup>+</sup>) tiene Z=19 y A=39. ¿Cuántos electrones tiene?</p><div class="grid sm:grid-cols-1 gap-4"><input type="number" placeholder="Electrones" class="w-full p-2 border border-gray-300 rounded-md"></div><div class="feedback hidden"></div></div>
+                <div class="question-card" data-correct="4,5,4"><p class="font-semibold text-lg mb-4">13. Un átomo de Berilio (Be) neutro tiene Z=4 y A=9. Calcula sus protones, neutrones y electrones.</p><div class="grid sm:grid-cols-3 gap-4"><input type="number" placeholder="Protones" class="w-full p-2 border border-gray-300 rounded-md"><input type="number" placeholder="Neutrones" class="w-full p-2 border border-gray-300 rounded-md"><input type="number" placeholder="Electrones" class="w-full p-2 border border-gray-300 rounded-md"></div><div class="feedback hidden"></div></div>
+                <div class="question-card" data-correct="50,69,50"><p class="font-semibold text-lg mb-4">14. Un átomo neutro de Estaño (Sn) tiene Z=50 y A=119. Calcula sus protones, neutrones y electrones.</p><div class="grid sm:grid-cols-3 gap-4"><input type="number" placeholder="Protones" class="w-full p-2 border border-gray-300 rounded-md"><input type="number" placeholder="Neutrones" class="w-full p-2 border border-gray-300 rounded-md"><input type="number" placeholder="Electrones" class="w-full p-2 border border-gray-300 rounded-md"></div><div class="feedback hidden"></div></div>
+                <div class="question-card" data-correct="16"><p class="font-semibold text-lg mb-4">15. Un átomo de Fósforo (P) tiene 15 protones y A=31. ¿Cuántos neutrones tiene?</p><div class="grid sm:grid-cols-1 gap-4"><input type="number" placeholder="Neutrones" class="w-full p-2 border border-gray-300 rounded-md"></div><div class="feedback hidden"></div></div>
+                <div class="question-card" data-correct="13,14,10"><p class="font-semibold text-lg mb-4">16. El ion Aluminio (<sup>27</sup><sub>13</sub>Al<sup>3+</sup>) tiene Z=13 y A=27. Calcula sus protones, neutrones y electrones.</p><div class="grid sm:grid-cols-3 gap-4"><input type="number" placeholder="Protones" class="w-full p-2 border border-gray-300 rounded-md"><input type="number" placeholder="Neutrones" class="w-full p-2 border border-gray-300 rounded-md"><input type="number" placeholder="Electrones" class="w-full p-2 border border-gray-300 rounded-md"></div><div class="feedback hidden"></div></div>
+                <div class="question-card" data-correct="29,Cobre"><p class="font-semibold text-lg mb-4">17. Un átomo neutro tiene 29 protones y 35 neutrones. ¿Cuántos electrones tiene? ¿Qué elemento es?</p><div class="grid sm:grid-cols-2 gap-4"><input type="number" placeholder="Electrones" class="w-full p-2 border border-gray-300 rounded-md"><input type="text" placeholder="Nombre" class="w-full p-2 border border-gray-300 rounded-md"></div><div class="feedback hidden"></div></div>
+                <div class="question-card" data-correct="92,143"><p class="font-semibold text-lg mb-4">18. ¿Cuántos protones y neutrones hay en un átomo de <sup>235</sup><sub>92</sub>U?</p><div class="grid sm:grid-cols-2 gap-4"><input type="number" placeholder="Protones" class="w-full p-2 border border-gray-300 rounded-md"><input type="number" placeholder="Neutrones" class="w-full p-2 border border-gray-300 rounded-md"></div><div class="feedback hidden"></div></div>
+                <div class="question-card" data-correct="61"><p class="font-semibold text-lg mb-4">19. Un átomo de Plata (Ag) tiene Z=47 y A=108. ¿Cuántos neutrones tiene?</p><div class="grid sm:grid-cols-1 gap-4"><input type="number" placeholder="Neutrones" class="w-full p-2 border border-gray-300 rounded-md"></div><div class="feedback hidden"></div></div>
+                <div class="question-card" data-correct="10"><p class="font-semibold text-lg mb-4">20. El ion Nitruro (<sup>14</sup><sub>7</sub>N<sup>3-</sup>) tiene Z=7 y A=14. ¿Cuántos electrones tiene?</p><div class="grid sm:grid-cols-1 gap-4"><input type="number" placeholder="Electrones" class="w-full p-2 border border-gray-300 rounded-md"></div><div class="feedback hidden"></div></div>
+            </div>
+
+            <!-- Nivel Difícil -->
+            <div id="dificil" class="level-content hidden">
+                <!-- Preguntas 1-20 Nivel Difícil -->
+                <div class="question-card" data-correct="28,58,Níquel"><p class="font-semibold text-lg mb-4">1. Un ion con carga +2 tiene 26 electrones y 30 neutrones. ¿Cuál es su Z, A y qué elemento es?</p><div class="grid sm:grid-cols-3 gap-4"><input type="number" placeholder="Z" class="w-full p-2 border border-gray-300 rounded-md"><input type="number" placeholder="A" class="w-full p-2 border border-gray-300 rounded-md"><input type="text" placeholder="Nombre" class="w-full p-2 border border-gray-300 rounded-md"></div><div class="feedback hidden"></div></div>
+                <div class="question-card" data-correct="127,-1"><p class="font-semibold text-lg mb-4">2. Un ion de Yodo (I) contiene 54 electrones y 74 neutrones. Si su Z es 53, ¿cuál es su A y su carga?</p><div class="grid sm:grid-cols-2 gap-4"><input type="number" placeholder="A" class="w-full p-2 border border-gray-300 rounded-md"><input type="text" placeholder="Carga (ej: +1)" class="w-full p-2 border border-gray-300 rounded-md"></div><div class="feedback hidden"></div></div>
+                <div class="question-card" data-correct="16,18,-2"><p class="font-semibold text-lg mb-4">3. Un átomo tiene 16 protones y A=32. ¿Cuántos neutrones tiene? Si gana 2 electrones, ¿cuántos electrones tendrá y cuál será su nueva carga?</p><div class="grid sm:grid-cols-3 gap-4"><input type="number" placeholder="Neutrones" class="w-full p-2 border border-gray-300 rounded-md"><input type="number" placeholder="Electrones (después)" class="w-full p-2 border border-gray-300 rounded-md"><input type="text" placeholder="Carga final (ej: -2)" class="w-full p-2 border border-gray-300 rounded-md"></div><div class="feedback hidden"></div></div>
+                <div class="question-card" data-correct="26,56,Hierro"><p class="font-semibold text-lg mb-4">4. Un ion con carga +3 tiene 23 electrones y 30 neutrones. ¿Cuál es su Z, A y qué elemento es?</p><div class="grid sm:grid-cols-3 gap-4"><input type="number" placeholder="Z" class="w-full p-2 border border-gray-300 rounded-md"><input type="number" placeholder="A" class="w-full p-2 border border-gray-300 rounded-md"><input type="text" placeholder="Nombre" class="w-full p-2 border border-gray-300 rounded-md"></div><div class="feedback hidden"></div></div>
+                <div class="question-card" data-correct="34,79,Selenio"><p class="font-semibold text-lg mb-4">5. Un ion con carga -2 tiene 36 electrones y 45 neutrones. ¿Cuál es su Z, A y qué elemento es?</p><div class="grid sm:grid-cols-3 gap-4"><input type="number" placeholder="Z" class="w-full p-2 border border-gray-300 rounded-md"><input type="number" placeholder="A" class="w-full p-2 border border-gray-300 rounded-md"><input type="text" placeholder="Nombre" class="w-full p-2 border border-gray-300 rounded-md"></div><div class="feedback hidden"></div></div>
+                <div class="question-card" data-correct="34,36"><p class="font-semibold text-lg mb-4">6. Dos isótopos neutros del Cobre (Z=29) tienen A=63 y A=65. ¿Cuántos neutrones tiene cada isótopo?</p><div class="grid sm:grid-cols-2 gap-4"><input type="number" placeholder="Neutrones (A=63)" class="w-full p-2 border border-gray-300 rounded-md"><input type="number" placeholder="Neutrones (A=65)" class="w-full p-2 border border-gray-300 rounded-md"></div><div class="feedback hidden"></div></div>
+                <div class="question-card" data-correct="Calcio,40"><p class="font-semibold text-lg mb-4">7. El ion X<sup>2+</sup> tiene 18 electrones. Su núcleo tiene 20 neutrones. ¿Qué elemento es X y cuál es su número A?</p><div class="grid sm:grid-cols-2 gap-4"><input type="text" placeholder="Nombre" class="w-full p-2 border border-gray-300 rounded-md"><input type="number" placeholder="A" class="w-full p-2 border border-gray-300 rounded-md"></div><div class="feedback hidden"></div></div>
+                <div class="question-card" data-correct="Fósforo,31"><p class="font-semibold text-lg mb-4">8. El ion Y<sup>3-</sup> tiene 18 electrones. Su núcleo tiene 16 neutrones. ¿Qué elemento es Y y cuál es su número A?</p><div class="grid sm:grid-cols-2 gap-4"><input type="text" placeholder="Nombre" class="w-full p-2 border border-gray-300 rounded-md"><input type="number" placeholder="A" class="w-full p-2 border border-gray-300 rounded-md"></div><div class="feedback hidden"></div></div>
+                <div class="question-card" data-correct="82,125,80"><p class="font-semibold text-lg mb-4">9. Un átomo es <sup>207</sup><sub>82</sub>Pb. Si pierde 2 electrones, ¿cuántos p+, n y e- tendrá el ion resultante?</p><div class="grid sm:grid-cols-3 gap-4"><input type="number" placeholder="Protones" class="w-full p-2 border border-gray-300 rounded-md"><input type="number" placeholder="Neutrones" class="w-full p-2 border border-gray-300 rounded-md"><input type="number" placeholder="Electrones" class="w-full p-2 border border-gray-300 rounded-md"></div><div class="feedback hidden"></div></div>
+                <div class="question-card" data-correct="-1"><p class="font-semibold text-lg mb-4">10. Un elemento tiene Z=17. Uno de sus iones estables tiene 18 electrones. ¿Cuál es la carga de este ion?</p><div class="grid sm:grid-cols-1 gap-4"><input type="text" placeholder="Carga (ej: -1)" class="w-full p-2 border border-gray-300 rounded-md"></div><div class="feedback hidden"></div></div>
+                <div class="question-card" data-correct="+2"><p class="font-semibold text-lg mb-4">11. Un elemento tiene Z=38. Uno de sus iones estables tiene 36 electrones. ¿Cuál es la carga de este ion?</p><div class="grid sm:grid-cols-1 gap-4"><input type="text" placeholder="Carga (ej: +2)" class="w-full p-2 border border-gray-300 rounded-md"></div><div class="feedback hidden"></div></div>
+                <div class="question-card" data-correct="35,80,Bromo"><p class="font-semibold text-lg mb-4">12. Un ion tiene 45 neutrones, 36 electrones y una carga de -1. ¿Cuál es su Z, A y qué elemento es?</p><div class="grid sm:grid-cols-3 gap-4"><input type="number" placeholder="Z" class="w-full p-2 border border-gray-300 rounded-md"><input type="number" placeholder="A" class="w-full p-2 border border-gray-300 rounded-md"><input type="text" placeholder="Nombre" class="w-full p-2 border border-gray-300 rounded-md"></div><div class="feedback hidden"></div></div>
+                <div class="question-card" data-correct="35,Bromo"><p class="font-semibold text-lg mb-4">13. Un átomo neutro tiene A=80. El número de neutrones es 10 unidades mayor que el de protones. ¿Cuál es su Z y qué elemento es?</p><div class="grid sm:grid-cols-2 gap-4"><input type="number" placeholder="Z" class="w-full p-2 border border-gray-300 rounded-md"><input type="text" placeholder="Nombre" class="w-full p-2 border border-gray-300 rounded-md"></div><div class="feedback hidden"></div></div>
+                <div class="question-card" data-correct="21"><p class="font-semibold text-lg mb-4">14. El ion X<sup>3+</sup> tiene A=52 y 28 neutrones. ¿Cuántos electrones tiene?</p><div class="grid sm:grid-cols-1 gap-4"><input type="number" placeholder="Electrones" class="w-full p-2 border border-gray-300 rounded-md"></div><div class="feedback hidden"></div></div>
+                <div class="question-card" data-correct="54"><p class="font-semibold text-lg mb-4">15. El ion X<sup>-</sup> tiene A=127 y 74 neutrones. ¿Cuántos electrones tiene?</p><div class="grid sm:grid-cols-1 gap-4"><input type="number" placeholder="Electrones" class="w-full p-2 border border-gray-300 rounded-md"></div><div class="feedback hidden"></div></div>
+                <div class="question-card" data-correct="Calcio"><p class="font-semibold text-lg mb-4">16. Un átomo neutro tiene el mismo número de protones y de neutrones, y su número másico es A=40. ¿Qué elemento es?</p><div class="grid sm:grid-cols-1 gap-4"><input type="text" placeholder="Nombre" class="w-full p-2 border border-gray-300 rounded-md"></div><div class="feedback hidden"></div></div>
+                <div class="question-card" data-correct="126"><p class="font-semibold text-lg mb-4">17. El número de electrones en un ion X<sup>2-</sup> es 54. El número de neutrones es 74. ¿Cuál es el número másico A del ion?</p><div class="grid sm:grid-cols-1 gap-4"><input type="number" placeholder="A" class="w-full p-2 border border-gray-300 rounded-md"></div><div class="feedback hidden"></div></div>
+                <div class="question-card" data-correct="8"><p class="font-semibold text-lg mb-4">18. Un átomo tiene un número másico A que es el doble de su número atómico Z. Si Z=8, ¿cuántos neutrones tiene?</p><div class="grid sm:grid-cols-1 gap-4"><input type="number" placeholder="Neutrones" class="w-full p-2 border border-gray-300 rounded-md"></div><div class="feedback hidden"></div></div>
+                <div class="question-card" data-correct="92,146"><p class="font-semibold text-lg mb-4">19. Un ion de un átomo tiene A=238, carga +6 y 86 electrones. ¿Cuántos protones y neutrones tiene el átomo?</p><div class="grid sm:grid-cols-2 gap-4"><input type="number" placeholder="Protones" class="w-full p-2 border border-gray-300 rounded-md"><input type="number" placeholder="Neutrones" class="w-full p-2 border border-gray-300 rounded-md"></div><div class="feedback hidden"></div></div>
+                <div class="question-card" data-correct="-3"><p class="font-semibold text-lg mb-4">20. Un ion tiene A=31, 16 neutrones y 18 electrones. ¿Cuál es su carga iónica?</p><div class="grid sm:grid-cols-1 gap-4"><input type="text" placeholder="Carga (ej: -3)" class="w-full p-2 border border-gray-300 rounded-md"></div><div class="feedback hidden"></div></div>
+            </div>
+
+            <!-- Botones de Acción -->
+            <div class="mt-10 flex flex-col sm:flex-row justify-center items-center space-y-4 sm:space-y-0 sm:space-x-4">
+                <button id="check-btn" class="w-full sm:w-auto bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-lg transition-transform transform hover:scale-105">Corregir</button>
+                <button id="reset-btn" class="w-full sm:w-auto bg-gray-500 hover:bg-gray-600 text-white font-bold py-3 px-8 rounded-lg transition-transform transform hover:scale-105">Intentar de Nuevo</button>
+            </div>
+
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const levelButtons = document.querySelectorAll('.level-btn');
+            const levelContents = document.querySelectorAll('.level-content');
+            const checkBtn = document.getElementById('check-btn');
+            const resetBtn = document.getElementById('reset-btn');
+
+            let activeLevel = 'facil';
+
+            // --- Cambio de Nivel ---
+            levelButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const level = button.dataset.level;
+                    activeLevel = level;
+
+                    levelButtons.forEach(btn => btn.classList.remove('active'));
+                    button.classList.add('active');
+
+                    levelContents.forEach(content => {
+                        if (content.id === level) {
+                            content.classList.remove('hidden');
+                        } else {
+                            content.classList.add('hidden');
+                        }
+                    });
+                    resetQuiz(); // Limpia el quiz al cambiar de nivel
+                });
+            });
+
+            // --- Corregir Respuestas ---
+            checkBtn.addEventListener('click', () => {
+                const currentLevelContent = document.getElementById(activeLevel);
+                const questions = currentLevelContent.querySelectorAll('.question-card');
+
+                questions.forEach(q => {
+                    q.classList.remove('correct', 'incorrect');
+                    const feedbackEl = q.querySelector('.feedback');
+                    if(feedbackEl) feedbackEl.classList.add('hidden');
+
+
+                    if (activeLevel === 'facil') {
+                        const selected = q.querySelector('input[type="radio"]:checked');
+                        if (selected && selected.value === q.dataset.correct) {
+                            q.classList.add('correct');
+                        } else {
+                            q.classList.add('incorrect');
+                        }
+                    } else { // Medio y Difícil
+                        const inputs = q.querySelectorAll('input:not([disabled])');
+                        const correctAnswers = q.dataset.correct.split(',');
+                        let allCorrect = true;
+                        
+                        // Normaliza la comparación para que no sea sensible a mayúsculas/minúsculas
+                        const userAnswers = Array.from(inputs).map(input => input.value.trim().toLowerCase());
+                        const normalizedCorrectAnswers = correctAnswers.map(ans => ans.trim().toLowerCase());
+
+                        if(userAnswers.length !== normalizedCorrectAnswers.length) {
+                           allCorrect = false;
+                        } else {
+                            for(let i=0; i<userAnswers.length; i++){
+                                if(userAnswers[i] !== normalizedCorrectAnswers[i]){
+                                    allCorrect = false;
+                                    break;
+                                }
+                            }
+                        }
+
+                        if (allCorrect) {
+                            q.classList.add('correct');
+                            if(feedbackEl) {
+                                feedbackEl.textContent = '¡Correcto!';
+                                feedbackEl.className = 'feedback feedback-correct';
+                                feedbackEl.classList.remove('hidden');
+                            }
+                        } else {
+                            q.classList.add('incorrect');
+                            if(feedbackEl) {
+                                let correctAnswersText = correctAnswers.join(', ');
+                                feedbackEl.textContent = `Respuesta correcta: ${correctAnswersText}`;
+                                feedbackEl.className = 'feedback feedback-incorrect';
+                                feedbackEl.classList.remove('hidden');
+                            }
+                        }
+                    }
+                });
+            });
+
+            // --- Limpiar y Reiniciar ---
+            function resetQuiz() {
+                const currentLevelContent = document.getElementById(activeLevel);
+                const questions = currentLevelContent.querySelectorAll('.question-card');
+                
+                questions.forEach(q => {
+                    q.classList.remove('correct', 'incorrect');
+                    const feedbackEl = q.querySelector('.feedback');
+                    if (feedbackEl) feedbackEl.classList.add('hidden');
+
+                    const inputs = q.querySelectorAll('input');
+                    inputs.forEach(input => {
+                        if (input.type === 'radio' || input.type === 'checkbox') {
+                            input.checked = false;
+                        } else if (!input.disabled) {
+                            input.value = '';
+                        }
+                    });
+                });
+            }
+            
+            resetBtn.addEventListener('click', resetQuiz);
+
+        });
+    </script>
+
+</body>
+</html>
+
+
